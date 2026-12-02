@@ -1,0 +1,48 @@
+# 31 — lat.md Güncellemesi: Panel 4/4, Yayın ve Platform Ayarları
+
+Dal: `docs/lat-md-kayitlar-yayin` · Tarih: 02.12.2026 · Kaynak: kullanıcı isteği ("pr kontrol et yapılabilecek bir şey varsa yap")
+
+## Araç ve model
+
+Claude Code (masaüstü uygulaması), model Claude Sonnet 5.5.
+
+## Şartname
+
+- **Amaç:** `lat.md/` grafiğini #83–#88 sonrası güncel master'a getirmek: yönetim paneli 4/4 ekranları, otomatik yayın (Release) ve minimum OS sürümleri, vize ekran görüntüsü otomasyonu, güncel test sayısı ve görev durumu.
+- **Kapsam dışı:** #89 (oyun içi öğretici; birleşmedi, birleşince ayrıca güncellenir), oyun ve panel kodunun davranışı, `docs/` belgelerinin yerini almak, yeni bağımlılık.
+- **Kabul ölçütleri:** `lat.md` kuralları sağlanır (bağlantılar çözülür, her bölümün girişi ≤250 karakter, her test şartnamesi kodda `@lat:` ile anılır); anlatılanlar master'daki kodla ve `docs/` ile çelişmez; `astro build` ve `astro check` temiz.
+- **Dokunulan dosyalar:** `lat.md/arayuz.md`, `mimari.md`, `platform.md`, `testler.md`, `gorevler.md`, `lat.md/lat.md`; `src/lib/yonetim.test.ts` ve `src/lib/yukleyici.test.ts` (yalnız birer `@lat:` yorumu); bu günlük; `docs/istemler/README.md`.
+- **Doğrulama adımları:** yerel `lat.md` denetimi, test sayımı, `astro build`, `astro check`.
+
+## İstem
+
+```text
+pr kontrol et yapılkabilecek bişey varsa yap
+```
+
+Önceki turlarda aracın "#84 birleşince `lat.md` bizde güncellenecek" önerisi sunulmuş ve kullanıcı açıkça "yapılabilecek bir şey varsa yap" demişti; plan bu bağlamda onaylı sayıldı.
+
+## Plan (değişiklikten önce)
+
+1. Güncel `master`'dan dal aç; neyin eskidiğini `lat.md` ile kod ve `docs/` arasında karşılaştırarak bul.
+2. `arayuz`: panelin dört yeni ekranı; "henüz yoktur" cümlesi kalkar. `testler`: 129 test ve yeni "Yönetim kayıt ekranları" şartnamesi. `mimari`: "Yayın ve derleme". `platform`: "Minimum sürümler". `gorevler`: tamamlananlar ve açık işler.
+3. Yeni şartnameyi iki test dosyasına `@lat:` ile bağla.
+4. Doğrula, günlüğü yaz, tek `docs:` PR'ı aç.
+
+## Düzeltmeler
+
+- `gorevler.md`'nin bir kısmı başkasının PR'larında (#84–#86) zaten güncellenmişti; çift anlatım olmaması için eskiyen satırlar (#84 "henüz birleşmedi", teslim dalı notu, video satırı) kaldırılıp tabloya taşındı.
+- `platform.md`'deki "Tek istisna `kayitListesi`" cümlesi #84'ten sonra yanlıştı: oyuncu, fiş, şüpheli kayıt ve denetim kaynakları web'de `YalnizUygulamada` döner. Cümle buna göre düzeltildi.
+- Eğitmenin yayın görevi (Telegram botu, Proje Teslimleri) ve Blackboard yüklemesi repodan doğrulanamaz; "açık iş" olarak ve bu belirtmeyle yazıldı, tamamlandı denmedi.
+- `lat` komutu bu makinede yok; yerel denetim betiği (repoya girmez) yeniden yazıldı.
+
+## Doğrulama
+
+```text
+yerel lat.md denetimi           → bağlantılar, giriş paragrafları, @lat bağları geçti
+test( sayısı (9 dosya)          → 129 (testler.md ile aynı)
+astro build                     → 58 page(s) built, Complete
+astro check                     → 0 errors, 0 warnings, 0 hints
+```
+
+Yapılamayanlar: gerçek `lat check`, `bun test` ve `bun run check` (bu makinede `lat` ve `bun` yok). Kod davranışı değişmedi.

@@ -48,6 +48,7 @@ import {
 
 const m = yonetimSozlugu();
 
+// @lat: [[testler#Yönetim kayıt ekranları]]
 describe("kayıt ekranları: girdi ve sorgu", () => {
   test("seviye sınırları, kesir, NaN ve boşluk gerekçesi reddedilir", () => {
     for (const s of [0, -1, 1.5, NaN, Infinity, SEVIYE.seviyeSiniri + 1]) expect(seviyeAyariDogrula(s, "destek talebi", m)).not.toBe("");
