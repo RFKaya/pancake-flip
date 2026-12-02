@@ -1,16 +1,19 @@
 <script lang="ts">
   // Adım 15: Ortak başlık ve gece / gündüz modu düğmesi
+  import { oyunDili } from "$lib/oyun-dili.svelte";
   import { tema } from "$lib/tema.svelte";
+
+  const m = $derived(oyunDili.m.baslik);
 </script>
 
-<header class="ust">
-  <a href="/" class="logo" aria-label="Pancake Flip ana sayfa">
+<header class="ust" dir={oyunDili.yon}>
+  <a href="/" class="logo" aria-label={m.anaSayfa}>
     <span class="kule" aria-hidden="true"><i></i><i></i><i></i></span><span>pancake<span class="flip">flip</span></span>
   </a>
   <button
     class="tema-dugme"
     onclick={() => tema.degistir()}
-    aria-label={tema.mod === "gece" ? "Gündüz moduna geç" : "Gece moduna geç"}
+    aria-label={tema.mod === "gece" ? m.gunduzeGec : m.geceyeGec}
   >
     {tema.mod === "gece" ? "☀️" : "🌙"}
   </button>

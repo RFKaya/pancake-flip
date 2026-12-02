@@ -39,3 +39,4 @@ Bu klasörde her görev için bir kayıt tutulur. Kayıt, işin yapay zeka arac�
 | 26 | Yönetim paneli 4/4: kayıt ekranları | [26-admin-panel-kayitlar.md](26-admin-panel-kayitlar.md) |
 | 27 | README oynanış videosu | [27-readme-oynanis-videosu.md](27-readme-oynanis-videosu.md) |
 | 28 | Vize ekran görüntüsü otomasyonu ve teslim ZIP'leri | [28-ekran-goruntusu-teslim.md](28-ekran-goruntusu-teslim.md) |
+| 32 | Oyun içi 4 dil (F5) 1/3: altyapı ve menüler | [32-oyun-i18n-menuler.md](32-oyun-i18n-menuler.md) |

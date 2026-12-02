@@ -40,7 +40,11 @@ Düğmeler `izinVar(oturum, "Eylem:Kaynak")` ile gizlenir ya da gösterilir; as�
 
 ## Dil, yön ve tema
 
-Bilgi sayfaları ve rehber dört dilde (tr varsayılan, en, ar, fa); Arapça ve Farsça sağdan sola `dir="rtl"` ile çizilir ([[src/lib/i18n.ts#dilBul]]). Oyun, Fişlerim ve Profil ekranlarının yalnız Türkçe sürümü vardır; alt menü bu yüzden Türkçe sayfalara bağlıdır.
+Bilgi sayfaları ve rehber dört dilde (tr varsayılan, en, ar, fa); Arapça ve Farsça sağdan sola `dir="rtl"` ile çizilir ([[src/lib/i18n.ts#dilBul]]).
+
+Menü, Profil, Fişlerim ve İzinler ekranları da dört dilde okunur; dil adresten değil Profil → Dil ayarından gelir ve cihazda saklanır. Oyun sahnesi ve veri adları henüz Türkçedir.
+
+Oyun ekranlarında `<html lang dir>` ilk boyamadan önce seçili dile göre yazılır; bilgi sayfaları adresteki dili korur. Sahne her dilde soldan sağa kalır, yalnız yazılar sağdan sola çizilir ([[src/lib/oyun-dili.svelte.ts#oyunDili]], [[src/lib/oyun-sozluk.ts#oyunSozlugu]]).
 
 Tema `<html data-tema>` ile gündüz/gece arasında geçer; seçim `localStorage` içinde tutulur ve açılışta yanıp sönmeyi önlemek için satır içi betikle uygulanır ([[src/lib/tema.svelte.ts#tema]]).
 

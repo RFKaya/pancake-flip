@@ -9,16 +9,18 @@ interface Props {
   title?: string;
   tamEkran?: boolean;
   sahne?: boolean;
+  // oyun ekranı: dil adresten değil Profil → Dil ayarından gelir (lib/oyun-dili.svelte.ts)
+  oyunDili?: boolean;
 }
 
 // sahne: üst başlık gizlenir, sayfa kaymaz, alt menü sahnenin üstünde kalır (lobi = restoran sahnesi)
-const { title = "Pancake Flip!", tamEkran = false, sahne = false } = Astro.props;
+const { title = "Pancake Flip!", tamEkran = false, sahne = false, oyunDili = false } = Astro.props;
 const currentPath = Astro.url.pathname;
 const dil = dilBul(currentPath);
 ---
 
 <!doctype html>
-<html lang={dil} dir={yon(dil)}>
+<html lang={dil} dir={yon(dil)} data-oyun-sayfa={oyunDili ? "" : undefined}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -30,10 +32,23 @@ const dil = dilBul(currentPath);
       document.documentElement.dataset.tema =
         localStorage.getItem("tema") ??
         (matchMedia("(prefers-color-scheme: dark)").matches ? "gece" : "gunduz");
+      // Oyun ekranlarında dil Profil → Dil ayarından gelir (en / ar / fa; yoksa sayfanın kendi dili): <html lang dir> ve
+      // data-oyun-dili ilk boyamadan önce yazılır. Bilgi sayfaları ve rehber adresteki dili korur (data-oyun-sayfa yok).
+      const oyunDiliUygula = (html) => {
+        if (!html.hasAttribute("data-oyun-sayfa")) return;
+        const d = localStorage.getItem("dil");
+        if (d === "en" || d === "ar" || d === "fa") {
+          html.lang = d;
+          html.dir = d === "en" ? "ltr" : "rtl";
+          html.dataset.oyunDili = d;
+        }
+      };
+      oyunDiliUygula(document.documentElement);
       // ClientRouter sayfa geçişinde <html> özelliklerini yeni sayfadan alır; yeni sayfada data-tema olmadığı için
-      // tema kaybolur ve menü/oyun arasında renk değişir. Geçişten önce mevcut temayı yeni belgeye taşı.
+      // tema kaybolur ve menü/oyun arasında renk değişir. Geçişten önce mevcut temayı ve oyun dilini yeni belgeye taşı.
       document.addEventListener("astro:before-swap", (e) => {
         e.newDocument.documentElement.dataset.tema = document.documentElement.dataset.tema;
+        oyunDiliUygula(e.newDocument.documentElement);
       });
     </script>
     <ClientRouter />

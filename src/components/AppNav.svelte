@@ -1,16 +1,18 @@
 <script lang="ts">
   // Alt menü navigasyonu (sekmeler: docs/mimari-agac.md)
   import { onMount, untrack } from "svelte";
+  import { oyunDili } from "$lib/oyun-dili.svelte";
 
   let { currentPath = "/" } = $props();
   // İlk boyama sunucudan gelen yolu kullanır; sonrasında onMount gezinmeleri izler (bilinçli tek okuma)
   let yol = $state(untrack(() => currentPath));
 
-  const menu = [
-    { href: "/", ad: "Oyna", ikon: "🥞" },
-    { href: "/fislerim", ad: "Fişlerim", ikon: "🧾" },
-    { href: "/profil", ad: "Profil", ikon: "👤" },
-  ];
+  const m = $derived(oyunDili.m.nav);
+  const menu = $derived([
+    { href: "/", ad: m.oyna, ikon: "🥞" },
+    { href: "/fislerim", ad: m.fislerim, ikon: "🧾" },
+    { href: "/profil", ad: m.profil, ikon: "👤" },
+  ]);
 
   onMount(() => {
     yol = window.location.pathname;
@@ -26,7 +28,7 @@
   });
 </script>
 
-<nav class="alt-menu" aria-label="Ana menü">
+<nav class="alt-menu" aria-label={m.etiket} dir={oyunDili.yon}>
   {#each menu as m}
     {@const aktif = yol === m.href || (m.href !== "/" && yol.startsWith(m.href))}
     <a href={m.href} class:aktif aria-current={aktif ? "page" : undefined}>

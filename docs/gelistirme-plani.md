@@ -190,7 +190,7 @@ Sıra [oyun-tasarimi.md §15.2](oyun-tasarimi.md#152-tam-sürüm-final-hedefi-ö
 | [ ] | F2 Kararsız, VIP, Şüpheli müşteriler | `feature/ileri-musteriler` |
 | [x] | ~~F3 Bölüm 21–50~~ → **Sonsuz seviye sistemi** (bölümlerin yerini aldı; bkz. [`sonsuz-seviye.md`](sonsuz-seviye.md)) | `feature/sonsuz-seviye` |
 | [ ] | F4 Bahşiş kavanozu, bekleme köşesi, dekor | `feature/yukseltme-dekor` |
-| [ ] | F5 Oyun içi 4 dil + RTL | `feature/oyun-i18n` |
+| [ ] | F5 Oyun içi 4 dil + RTL (1/3 menüler, Profil, Fişlerim, İzinler `feature/oyun-i18n`; 2/3 oyun ekranı; 3/3 veri adları) | `feature/oyun-i18n` |
 | [ ] | F6 Başarımlar, günlük görev | `feature/basarimlar` |
 | [ ] | F7 Android derlemesi (`bun run tauri android init/build`) | `feature/android` |
 | [ ] | F8 Sonsuz Servis | `feature/sonsuz-servis` |

@@ -1,19 +1,17 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { bildirimGonder, destekleniyorMu, izinDurumu, izinIste } from "$lib/native";
+  import { oyunDili } from "$lib/oyun-dili.svelte";
   import type { IzinDurumu } from "$lib/types";
+
+  const t = $derived(oyunDili.m.izinler);
 
   let izinler = $state<IzinDurumu[]>([]);
   let native = $state(false);
   let mesaj = $state("");
 
-  const etiket: Record<string, string> = {
-    granted: "izin verildi",
-    denied: "reddedildi",
-    prompt: "henüz sorulmadı",
-    unsupported: "bu platformda yok",
-    unknown: "bilinmiyor",
-  };
+  // Rust (permissions.rs) başlık ve notu Türkçe verir; bilinen izinlerde sözlükteki metin, bilinmeyende Rust metni gösterilir
+  const bilinen = (id: string) => (id === "notification" ? t.notification : null);
 
   async function yenile() {
     const s = await izinDurumu();
@@ -22,11 +20,11 @@
   async function iste(id: string) {
     const s = await izinIste(id);
     if (s.ok) izinler = s.veri;
-    else mesaj = "İzin istenemedi.";
+    else mesaj = t.istenemedi;
   }
   async function test() {
-    const s = await bildirimGonder("Pancake Flip", "Günlük krep hatırlatması / oyun bildirimi");
-    mesaj = s.ok ? "Bildirim gönderildi (izin verildiyse görürsünüz)." : "Bildirim gönderilemedi.";
+    const s = await bildirimGonder(t.bildirimBaslik, t.bildirimGovde);
+    mesaj = s.ok ? t.bildirimGitti : t.bildirimGitmedi;
   }
   onMount(() => {
     native = destekleniyorMu("izin");
@@ -35,22 +33,22 @@
 </script>
 
 <section class="izinler">
-  <h1>İzinler</h1>
-  <p class="aciklama">Bu uygulama yalnız gerçekten kullandığı izni ister. Açıklayamadığımız bir izni istemeyiz.</p>
+  <h1>{t.baslik}</h1>
+  <p class="aciklama">{t.aciklama}</p>
   {#if !native}
-    <p class="not">İzinler yalnız uygulama (Tauri) içinde görünür; tarayıcı önizlemesinde sistem izni yoktur.</p>
+    <p class="not">{t.tarayici}</p>
   {:else}
-    {#if izinler.length === 0}<p class="not">Tanımlı izin yok.</p>{/if}
+    {#if izinler.length === 0}<p class="not">{t.yok}</p>{/if}
     <ul>
       {#each izinler as izin (izin.id)}
         <li>
-          <div class="ust"><strong>{izin.title}</strong><span class="rozet rozet-{izin.status}">{etiket[izin.status] ?? izin.status}</span></div>
-          <p class="notlar">{izin.notes}</p>
-          {#if izin.can_request}<button onclick={() => iste(izin.id)}>İzin iste</button>{/if}
+          <div class="ust"><strong>{bilinen(izin.id)?.baslik ?? izin.title}</strong><span class="rozet rozet-{izin.status}">{t.durum[izin.status as keyof typeof t.durum] ?? izin.status}</span></div>
+          <p class="notlar">{bilinen(izin.id)?.notlar ?? izin.notes}</p>
+          {#if izin.can_request}<button onclick={() => iste(izin.id)}>{t.iste}</button>{/if}
         </li>
       {/each}
     </ul>
-    <button class="test" onclick={test}>Test bildirimi gönder</button>
+    <button class="test" onclick={test}>{t.test}</button>
   {/if}
   {#if mesaj}<p class="mesaj">{mesaj}</p>{/if}
 </section>
