@@ -24,7 +24,7 @@ Hafta 3 teslimi (Faz 0) kapandı ve `v0.1.0-batch-01` etiketi atıldı; Hafta 4 
 
 Bugün açık olan işler, bekleyen kararlar ve planlanan özellikler aşağıdadır.
 
-- PR #89 (oyun içi öğretici) iki onaylı, birleşmeyi bekliyor; birleşince test sayısı ve oyun belgeleri değişir.
+- PR #89 (oyun içi öğretici) bir onaylı (RedRiveRR; gereken 1), RFKaya'nın birleştirmesini bekliyor; birleşince test sayısı ve oyun belgeleri değişir.
 - Panelde yayınlanan ayarlar oyuna yansımaz: oyun JSON'dan okur, panel veritabanına yazar ([[mimari#Yerel arka uç]]).
 - Gerçek Tauri uygulamasında panel ve `/izinler` elle denenmedi; PR'lar yalnız tarayıcıda ve sahte `invoke` ile doğrulandı.
 - Teslim: `screenshots.zip` ve `proje.zip` hazırlanıp Blackboard'a öğrenci tarafından yüklenir ([[docs/teslim.md]]); yükleme repodan doğrulanamaz.

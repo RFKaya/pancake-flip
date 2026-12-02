@@ -31,6 +31,7 @@ Kullanıcı isteği (özet): açık PR'ları kontrol et ve yapılabilecek işi y
 - `gorevler.md`'nin bir kısmı başkasının PR'larında (#84–#86) zaten güncellenmişti; çift anlatım olmaması için eskiyen satırlar (#84 "henüz birleşmedi", teslim dalı notu, video satırı) kaldırılıp tabloya taşındı.
 - `platform.md`'deki "Tek istisna `kayitListesi`" cümlesi #84'ten sonra yanlıştı: oyuncu, fiş, şüpheli kayıt ve denetim kaynakları web'de `YalnizUygulamada` döner. Cümle buna göre düzeltildi.
 - Eğitmenin yayın görevi (Telegram botu, Proje Teslimleri) ve Blackboard yüklemesi repodan doğrulanamaz; "açık iş" olarak ve bu belirtmeyle yazıldı, tamamlandı denmedi.
+- **İnceleme düzeltmesi (RFKaya):** `gorevler.md` #89 için "iki onaylı" yazıyordu; GitHub'da tek onay var (yazar kendi PR'ını onaylayamaz, gereken 1). Düzeltildi. `mimari.md` tüm Release paketlerini "imzasız" diyordu; Android APK debug anahtarıyla imzalanıyor, masaüstü paketleri ve iOS IPA imzasız. Ayrım eklendi. Test sayısı (129) #89 birleşince birleşik `bun test` çıktısıyla güncellenecek; bu makinede `bun` yok.
 - `lat` komutu bu makinede yok; yerel denetim betiği (repoya girmez) yeniden yazıldı.
 
 ## Doğrulama

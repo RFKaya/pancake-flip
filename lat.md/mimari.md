@@ -32,7 +32,9 @@ Panelden yayınlanan ayarlar `game_configs` tablosuna yazılır, ama oyun şimdi
 
 ## Yayın ve derleme
 
-Etiket (`v*`) gönderilince GitHub Actions Windows, macOS, Linux, Android APK ve iOS IPA derler, Release'e koyar. Pull request'te yalnız derleme denenir; paketler imzasızdır.
+Etiket (`v*`) gönderilince GitHub Actions Windows, macOS, Linux, Android APK ve iOS IPA derler, Release'e koyar. Pull request'te yalnız derleme denenir.
+
+Masaüstü paketleri ve iOS IPA imzasızdır; Android APK, Android'in debug anahtarıyla imzalanır (Play Store'a yüklenemez, doğrudan kurulur).
 
 Telegram bildirimi isteğe bağlıdır ve repo secret'ı yoksa atlanır. Kurulum `docs/yayin-ve-telegram.md` içindedir ([[.github/workflows/release.yml]], [[docs/yayin-ve-telegram.md]]).
 
