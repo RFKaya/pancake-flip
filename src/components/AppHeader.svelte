@@ -6,7 +6,7 @@
   const m = $derived(oyunDili.m.baslik);
 </script>
 
-<header class="ust" dir={oyunDili.yon}>
+<header class="ust" lang={oyunDili.dil} dir={oyunDili.yon}>
   <a href="/" class="logo" aria-label={m.anaSayfa}>
     <span class="kule" aria-hidden="true"><i></i><i></i><i></i></span><span>pancake<span class="flip">flip</span></span>
   </a>

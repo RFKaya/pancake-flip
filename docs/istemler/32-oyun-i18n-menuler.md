@@ -33,7 +33,7 @@ Kullanıcı isteği (özet): F5'i (oyun içi 4 dil + RTL) yap. Sunulan plan ve i
 - Adisyon kodu biçimi `KRP-SSS-YXXXXXX` bir sözleşmedir; ilk çevirilerde yer tutucular (LLL/S) değiştirilmişti, kod biçimiyle çelişmesin diye aslına döndürüldü ve testle sabitlendi.
 - Fişlerim'de döngü değişkeni `f`, yeni sözlük değişkeniyle çakışıyordu; döngü değişkeni `fis` oldu.
 - `padding-right`/`border-right`/`right` kullanan üç yer mantıksal özelliklere çevrildi (`Profil` karne çizgileri, `Fislerim` "YENİ" damgası).
-
+- **İnceleme düzeltmesi (RFKaya, erişilebilirlik):** Dil seçici düğme + `role="radio"` iken ok tuşlarıyla seçim yapmıyor ve dört Tab durağı oluşturuyordu. Aynı adlı yerel radyo girdilerine çevrildi (tarayıcı ok tuşunu ve tek Tab durağını kendisi yönetir, odak halkası `:has(input:focus-visible)` ile). Çevrilen menü ve başlığa seçili dil `lang` olarak eklendi; böylece Türkçe `/hakkinda` sayfasındaki İngilizce menü ekran okuyucuya İngilizce işaretlenir.
 ## Doğrulama
 
 ```text
@@ -45,6 +45,8 @@ tarayıcı etkileşimi (CDP)           → English seç: lang=en, menü İngiliz
                                       العربية: lang=ar dir=rtl; /hakkinda: lang=tr (adres dili), menü Arapça;
                                       Türkçe'ye dönüş: kayıt silindi
 yerel lat.md denetimi               → geçti
+klavye (CDP)                        → ArrowRight/ArrowLeft seçimi değiştirir (RTL'de yön doğru), Tab gruptan tek adımda çıkar;
+                                      /hakkinda: html lang=tr, menü ve başlık lang=fa (seçili dil)
 ```
 
 Yapılamayanlar: `bun test` (bu makinede yok; yeni testler çalıştırılmadı, yalnız tür denetimi ve sayım yapıldı), gerçek `lat check`, Tauri uygulamasında deneme.
