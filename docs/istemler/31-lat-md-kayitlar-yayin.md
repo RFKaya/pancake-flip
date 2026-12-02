@@ -1,6 +1,6 @@
 # 31 — lat.md Güncellemesi: Panel 4/4, Yayın ve Platform Ayarları
 
-Dal: `docs/lat-md-kayitlar-yayin` · Tarih: 02.12.2026 · Kaynak: kullanıcı isteği ("pr kontrol et yapılabilecek bir şey varsa yap")
+Dal: `docs/lat-md-kayitlar-yayin` · Tarih: 02.12.2026 · Kaynak: kullanıcı isteği
 
 ## Araç ve model
 
@@ -16,11 +16,8 @@ Claude Code (masaüstü uygulaması), model Claude Sonnet 5.5.
 
 ## İstem
 
-```text
-pr kontrol et yapılkabilecek bişey varsa yap
-```
+Kullanıcı isteği (özet): açık PR'ları kontrol et ve yapılabilecek işi yap; lat.md güncellemesi için sunulan plan onaylı sayıldı.
 
-Önceki turlarda aracın "#84 birleşince `lat.md` bizde güncellenecek" önerisi sunulmuş ve kullanıcı açıkça "yapılabilecek bir şey varsa yap" demişti; plan bu bağlamda onaylı sayıldı.
 
 ## Plan (değişiklikten önce)
 
