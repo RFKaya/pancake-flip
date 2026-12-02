@@ -5,7 +5,7 @@ lat:
 
 # Test Şartnameleri
 
-`bun test` ile çalışan 135 test kuralları arayüzden bağımsız doğrular. Her şartname bir test dosyasına `@lat:` işaretiyle bağlanır; `lat check` kopuk bağı hata sayar.
+`bun test` ile çalışan 146 test kuralları arayüzden bağımsız doğrular. Her şartname bir test dosyasına `@lat:` işaretiyle bağlanır; `lat check` kopuk bağı hata sayar.
 
 ## Sipariş üretici
 
@@ -54,6 +54,10 @@ Oturum yoksa hiç izin yoktur, `admin` her şeyi yapar; arama büyük küçük h
 ## Ayar ekranı hesapları
 
 Eğri satırları oyunun kurallarıyla aynıdır, örnek siparişler tohumla yinelenir, geçersiz denge ayarı yakalanır ve sonraki sürüm numarası kapsama göre hesaplanır.
+
+## Yönetim kayıt ekranları
+
+Seviye ayarı sınırları, boş süzgeç ve bozuk değerler doğrulanır; web'de özel kaynaklar veri vermez, sorgu Rust'a eksiksiz gider, hata sonrası yeniden denemede gerçek veri gelir.
 
 ## Oyun sözlüğü
 

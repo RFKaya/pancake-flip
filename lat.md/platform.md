@@ -22,7 +22,11 @@ Tablo `native.ts → DESTEK` ile aynıdır ve yeni özellikte birlikte güncelle
 
 Tarayıcı beş platformdan biri değildir; geliştirme ve önizleme içindir. Rust yokken `fisOlustur` aynı girdi denetimiyle `WEB-SSS-Y…` üretir; `fisCoz` `YalnizUygulamada` hatası döner ve arayüz bu bölümü hiç çizmez ([[src/lib/native.ts#fisCoz]]).
 
-Yönetim ve izin komutları da tarayıcıda `YalnizUygulamada` döner. Tek istisna `kayitListesi`: oyunun JSON verisini salt okunur tek sayfa olarak verir, böylece panelin içerik ekranları tarayıcıda da açılır ([[src/lib/native.ts#kayitListesi]]).
+Yönetim ve izin komutları da tarayıcıda `YalnizUygulamada` döner. Tek istisna `kayitListesi`: JSON verisi olan kaynakları (malzeme, müşteri tipi, ayarlar) salt okunur tek sayfa verir, böylece içerik ekranları tarayıcıda da açılır; oyuncu, fiş, şüpheli kayıt ve denetim kaynakları `YalnizUygulamada` döner ([[src/lib/native.ts#kayitListesi]]).
+
+## Minimum sürümler
+
+Derleme ayarları macOS 10.15, iOS 15.0 ve Android API 24'ü alt sınır sayar; pencere en az 360×640 olur. Ürün kategorisi ve kısa açıklama kurulum paketlerinde görünür ([[src-tauri/tauri.conf.json]]).
 
 ## Ses kilidi
 

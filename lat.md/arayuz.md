@@ -29,8 +29,11 @@ Ekranlar şunlardır:
 - **Seviye Eğrisi, Kilometre Taşları, Simülatör:** oyunun kendi kurallarından hesaplanır, tarayıcıda da çalışır ([[src/components/admin/Simulator.svelte]]).
 - **Denge Ayarları:** sayı alanları; uygulamada düzenleme taslak sürüm olarak kaydedilir.
 - **Sürümler:** taslağı yayınla, yayındakini nedenle geri al; yalnız uygulamada ve tarayıcıda menüde yoktur ([[src/components/admin/Surumler.svelte]]).
+- **Oyuncular, Fişler, Şüpheli Kayıtlar, Denetim Günlüğü:** yalnız uygulamada ve tarayıcıda menüde yoktur; listeler yerel arka uçta arama, süzgeç ve sayfalama kullanır ([[src/components/admin/Oyuncular.svelte]]).
 
-Düğmeler `izinVar(oturum, "Eylem:Kaynak")` ile gizlenir ya da gösterilir; asıl denetim yine Rust arka ucundadır ([[src/lib/yonetim.ts#izinVar]]). Oyuncular, Fişler, Şüpheli Kayıtlar ve Denetim Günlüğü ekranları henüz yoktur ([[gorevler#Açık işler]]).
+Düğmeler `izinVar(oturum, "Eylem:Kaynak")` ile gizlenir ya da gösterilir; asıl denetim yine Rust arka ucundadır ([[src/lib/yonetim.ts#izinVar]]).
+
+Oyuncu seviyesi gerekçeyle ayarlanır, fiş kodu çözülür, şüpheli kaydın inceleme durumu güncellenir; denetim kaydının önce/sonra ayrıntıları salt okunurdur. Şüpheli kayıt hesabı kendiliğinden engellemez, kod çözme de kriptografik doğrulama değildir ([[src/components/admin/OyuncuDetayi.svelte]], [[src/lib/native.ts#oyuncuSeviyeAyarla]]).
 
 ## İzinler ekranı
 

@@ -16,9 +16,7 @@ Claude Code (masaüstü uygulaması), model Claude Sonnet 5.5.
 
 ## İstem
 
-```text
-rfkaya şu anda yapamıyor her şeyi biz yapıcaz yani sen yap bitir
-```
+Kullanıcı isteği (özet): README'ye ekran görüntüleri ekle; sunulan plan onaylandı.
 
 Öncesinde araç planı sundu: ekran görüntüleri + GIF/video; video için MP4'ü öğrencinin kaydetmesi önerildi.
 
