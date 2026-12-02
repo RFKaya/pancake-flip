@@ -42,3 +42,9 @@ tarayıcı (CDP), Profil .siradaki ve Fişlerim .serit:
 ```
 
 Yapılamayanlar: `bun test` (bu makinede yok; yeni testler çalıştırılmadı, tür denetimi ve sayım yapıldı), gerçek `lat check`, Tauri'de deneme. Arapça ve Farsça çeviriler anadili konuşan biri tarafından okunmalıdır.
+
+## Birleştirme doğrulaması
+
+- Kullanıcının onayıyla PR hedefi `master` olarak değiştirildi. #92 birleşince güncel `master` bu dala alındı. Yönetim kayıtları, oyun sözlüğü ve veri adı şartnameleri birlikte korundu.
+- Birleşik ağaçta `bun test` 150 test geçirdi, `bun run build` 58 sayfa derledi ve `bun run check` temiz tamamlandı.
+- Chrome'da 390×844 boyutta Arapça ve Farsça RTL, Fişlerim'de örnek Farsça kilometre taşı başlığı, soldan sağa kalan oyun sahnesi ve öğretici başlangıcı doğrulandı. Gerçek cihazda deneme yapılmadı.

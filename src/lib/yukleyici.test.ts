@@ -18,6 +18,7 @@ function ortam(durum: string, invoke: (komut: string, girdi: Record<string, unkn
   Object.defineProperty(globalThis, "navigator", { configurable: true, value: { userAgent: "Windows", maxTouchPoints: 0 } });
 }
 
+// @lat: [[testler#Yönetim kayıt ekranları]]
 describe("yönetim kayıt yükleyicisi ve native sınırı", () => {
   test("web'de özel kaynaklar örnek istense bile veri döndürmez", async () => {
     ortam("?durum=ornek", async () => { throw new Error("Çağrılmamalı"); }, false);

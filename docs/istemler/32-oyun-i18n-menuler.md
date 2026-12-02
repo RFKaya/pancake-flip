@@ -56,3 +56,10 @@ Yapılamayanlar: `bun test` (bu makinede yok; yeni testler çalıştırılmadı,
 - **Arapça ve Farsça çeviriler anadili konuşan biri tarafından okunmalıdır**; ben yazdım ve kendi kontrolümle sınırlı.
 - Kalan Türkçe: oyun sahnesi, Geliştirici paneli, "Sıradaki yenilik" ve fiş şeridindeki veri adları (2/3 ve 3/3), Rust'tan gelen bilinmeyen izin başlıkları, sayfa sekme başlıkları (`<title>`).
 - Oyun sahnesi seçilen dilden bağımsız soldan sağa kalır (`Restoran.svelte` kökünde `dir="ltr"`); sahne metinleri 2. PR'da çevrilir.
+
+## Birleştirme doğrulaması
+
+- Kullanıcının onayıyla güncel `master` bu dala alındı. `Restoran.svelte` içinde sahnenin `dir="ltr"` özelliği ve öğreticinin ağır çekim düzeni korundu. İstem günlüğünde 30, 31 ve 32 numaralı kayıtlar birlikte tutuldu.
+- `Profil.svelte` içindeki görünür odak halkası, iOS 15.0–15.3 desteği için `:focus-within` ile uygulanıyor.
+- Birleşik ağaçta `bun test` 146 test geçirdi, `bun run build` 58 sayfa derledi ve `bun run check` temiz tamamlandı.
+- Chrome'da 390×844 boyutta ok tuşları, tek Tab durağı, görünür odak, seçili dilin korunması, Türkçe bilgi sayfasındaki İngilizce menü, Arapça ve Farsça RTL yönü ve LTR oyun sahnesindeki öğretici başlangıcı doğrulandı. Gerçek iOS cihazında deneme yapılmadı.
