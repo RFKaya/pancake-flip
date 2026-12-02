@@ -598,7 +598,7 @@
     opacity: 0;
     cursor: pointer;
   }
-  .dil-sec label:has(input:focus-visible) {
+  .dil-sec label:focus-within {
     outline: 3px solid var(--vurgu);
     outline-offset: 2px;
   }
