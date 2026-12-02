@@ -44,3 +44,10 @@ astro check                     → 0 errors, 0 warnings, 0 hints
 ```
 
 Yapılamayanlar: gerçek `lat check`, `bun test` ve `bun run check` (bu makinede `lat` ve `bun` yok). Kod davranışı değişmedi.
+
+## Birleştirme öncesi doğrulama
+
+Codex, GPT-6. #89 `master` dalına girdikten sonra güncel `master` ile #90 ayrı bir çalışma dizininde birleştirildi. İstem günlüğündeki çakışma 30 ve 31 numaralı kayıtlar korunarak çözüldü. Oyun içi öğretici tamamlananlara taşındı ve `lat.md/testler.md` birleşik test sonucuyla güncellendi.
+
+- `bun test` ile 11 dosyada 140 test geçti.
+- `bun run build` 58 statik sayfayı derledi.

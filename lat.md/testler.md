@@ -5,7 +5,7 @@ lat:
 
 # Test Şartnameleri
 
-`bun test` ile çalışan 129 test kuralları arayüzden bağımsız doğrular. Her şartname bir test dosyasına `@lat:` işaretiyle bağlanır; `lat check` kopuk bağı hata sayar.
+`bun test` ile çalışan 140 test kuralları arayüzden bağımsız doğrular. Her şartname bir test dosyasına `@lat:` işaretiyle bağlanır; `lat check` kopuk bağı hata sayar.
 
 ## Sipariş üretici
 
