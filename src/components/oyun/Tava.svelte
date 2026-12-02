@@ -9,6 +9,7 @@
     type Tava,
   } from "$lib/oyun/pisirme";
   import { hamurDurumu } from "$lib/oyun/hamur";
+  import { tavaOgreticiHizi } from "$lib/oyun/ogretici";
   import type { Fx, Kalinlik, PismeDurumu, TabakParcasi, TavaOgreticiDurumu } from "$lib/types";
 
   let { seviye, ipucuAcik = false, hedefKalinlik = "normal", olcek = 1, kilit = false, duraklat = false, sag = false, tabakHedef, onTabaga, onSalla, onHazir, zamanHizi = 1, ogreticiVurgusu = false, onOgreticiDurumu, onDokuldu }: {
@@ -373,7 +374,7 @@
     const kare = (n: number) => {
       const dt = Math.min(0.1, (n - son) / 1000);
       son = n;
-      if (!duraklat) adim(dt * zamanHizi);
+      if (!duraklat) adim(dt * tavaOgreticiHizi(ogreticiDurumu, zamanHizi));
       else {
         donguAyarla("dok", kimlik, 0);
         donguAyarla("cizirti", kimlik, 0);

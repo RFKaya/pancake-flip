@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import type { OgreticiBaglam } from "../types";
 import { ilerlemeCoz } from "./ilerlemeKaydi";
-import { OGRETICI, ogreticiGecmisi, ogreticiMalzemeId, ogreticiSec, testOgreticiGecmisi } from "./ogretici";
+import { OGRETICI, ogreticiGecmisi, ogreticiMalzemeId, ogreticiSec, tavaOgreticiHizi, testOgreticiGecmisi } from "./ogretici";
+import sahneAyar from "../veri/sahne.json";
 
 function baglam(ayar: Partial<OgreticiBaglam> = {}): OgreticiBaglam {
   return {
@@ -37,6 +38,29 @@ describe("oyun öğreticisi", () => {
     expect(tabaga?.yavaslat).toBeUndefined();
     expect(ogreticiSec(baglam({ krepBekleniyor: false }))).toBeNull();
     expect(ogreticiSec(baglam({ krepBekleniyor: false, tavalar: ["cevir"] }))?.id).toBe(OGRETICI.cevir);
+  });
+
+  test("bir tava çevrilmeyi veya tabağa alınmayı beklerken diğer tavanın dökümü normal hızda akar", () => {
+    const seviye = 15;
+    const gorulen = testOgreticiGecmisi(seviye + 1);
+    const agirCekimHizi = sahneAyar.ogretici.hiz;
+
+    for (const [hazir, ipucu] of [["cevir", OGRETICI.cevir], ["tabaga", OGRETICI.tabak]] as const) {
+      const ayar = { seviye, gorulen };
+      expect(ogreticiSec(baglam({ ...ayar, tavalar: [hazir, "dokuyor"] }))?.id).toBe(ipucu);
+      expect(tavaOgreticiHizi("dokuyor", agirCekimHizi)).toBe(1);
+      expect(tavaOgreticiHizi(hazir, agirCekimHizi)).toBe(agirCekimHizi);
+      expect(ogreticiSec(baglam({ ...ayar, tavalar: [hazir, "birak"] }))).toMatchObject({
+        id: OGRETICI.dok, baslik: "Şimdi bırak", hedef: { tur: "tava", sira: 1 },
+      });
+      expect(ogreticiSec(baglam({ ...ayar, tavalar: [hazir, "mesgul"] }))?.id).toBe(ipucu);
+    }
+
+    const ikiDokum = ogreticiSec(baglam({ seviye, gorulen, tavalar: ["dokuyor", "birak"] }));
+    expect(ikiDokum).toMatchObject({ id: OGRETICI.dok, baslik: "Şimdi bırak", hedef: { tur: "tava", sira: 1 } });
+    expect(ikiDokum?.yavaslat).toBeUndefined();
+    expect(tavaOgreticiHizi("birak", agirCekimHizi)).toBe(agirCekimHizi);
+    expect(tavaOgreticiHizi("fazla", agirCekimHizi)).toBe(1);
   });
 
   test("başarısız denemeden sonra öğretici tekrarlanır, ilk teslimden sonra yalnızca o seviyede kapanır", () => {
@@ -110,6 +134,18 @@ describe("oyun öğreticisi", () => {
     expect(birak?.yavaslat).toBeUndefined();
     expect(ogreticiSec(baglam({ ...ayar, tavalar: ["bos", "fazla"] }))).toMatchObject({ id: OGRETICI.ikinciTava, yavaslat: false });
     expect(ogreticiSec(baglam({ ...ayar, seri: 2 }))).toMatchObject({ id: OGRETICI.combo, sureli: true, hedef: { tur: "seri" } });
+  });
+
+  test("sol tava kalınlık hedefine ulaşınca sağ tavanın döküm ipucunun önüne geçer", () => {
+    const seviye = 20;
+    const gorulen = testOgreticiGecmisi(seviye + 1).filter((id) => id !== OGRETICI.ikinciTava && id !== OGRETICI.kalinlik);
+    const ayar = { seviye, gorulen, seviyeOgretildi: true, hedef: { id: 2, tercih: "ince" } } as const;
+
+    expect(ogreticiSec(baglam({ ...ayar, tavalar: ["dokuyor", "dokuyor"] }))?.id).toBe(OGRETICI.ikinciTava);
+    expect(ogreticiSec(baglam({ ...ayar, tavalar: ["birak", "dokuyor"] }))).toMatchObject({
+      id: OGRETICI.kalinlik, baslik: "Şimdi bırak", hedef: { tur: "tava", sira: 0 },
+    });
+    expect(ogreticiSec(baglam({ ...ayar, tavalar: ["birak", "birak"] }))?.id).toBe(OGRETICI.ikinciTava);
   });
 });
 

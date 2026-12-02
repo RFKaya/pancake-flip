@@ -66,3 +66,11 @@ Hamur, çevirme ve servis koşullarını mevcut oyun kurallarına bağla. Gerçe
 - Chromium, ağır çekimde arka plan filtresinin tava ve tabak altında kaldığını ve normal hızda kaybolduğunu doğruladı. Pişmiş yüz 390×844 görüntüde incelendi.
 - Hamur hedefe ulaştığı anda farenin tava üzerindeki yakalaması kesildi ve fare tava dışında bırakıldı. Döküm tamamlandı ve oyun normal hıza döndü.
 - Seviye 10 testinde çilek sosu ve çocuk müşteri kartları sırayla gösterildi. Geliştirici testi gerçek ilerleme kaydını değiştirmedi.
+
+## PR #89 inceleme düzeltmesi
+
+- **İstem:** Bir tava çevirmeye veya tabağa almaya hazırken diğer tavada hamur hedef ölçüye kadar normal hızda aksın. Kullanıcı düzeltme planını `Yap` yanıtıyla onayladı.
+- **Plan:** Her tavanın döküm hızını kendi öğretici durumuna bağla. Hamur hedefe ulaşınca bırakma ipucuna öncelik ver ve bırakıştan sonra bekleyen tavanın ipucuna dön.
+- **Düzeltme:** `Tava.svelte` hamur hedef dışındayken normal hızda ilerler. `ogretici.ts` bırakma aralığındaki tavayı seçer. `ogretici.test.ts` çevirme, tabağa alma ve kalınlık ipuçlarının çakıştığı durumları kapsar.
+- **Doğrulama:** `bun test` 140 test geçirdi, `bun run build` 58 sayfayı derledi ve `bun run check` sıfır hata, uyarı ve ipucuyla tamamlandı.
+- **Tarayıcı:** Chromium'da 390×844 görünümde Seviye 15 denendi. Diğer tava çevrilmeye veya tabağa alınmaya hazırken yeni döküm 0,78–0,80 saniyede yeşil ölçüye ulaştı. Bırakma ipucu dökülen tavaya geçti ve bırakıştan sonra ilk tavanın ipucu geri döndü.

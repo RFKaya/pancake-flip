@@ -106,6 +106,10 @@ function tanitim(a: Acilis): OgreticiIpucu {
 
 const dokuyor = (durum: TavaOgreticiDurumu | undefined) => durum === "dokuyor" || durum === "birak" || durum === "fazla";
 
+export function tavaOgreticiHizi(durum: TavaOgreticiDurumu, oyunHizi: number): number {
+  return durum === "dokuyor" || durum === "fazla" ? 1 : oyunHizi;
+}
+
 function dokumIpucu(id: string, ikon: string, sira: number, durum: TavaOgreticiDurumu, baslik: string, metin: string): OgreticiIpucu {
   const ortak = { id, ikon, hedef: tava(sira) };
   if (durum === "fazla") return { ...ortak, baslik: "Fazla hamur", metin: "Bırak ve tekrar dene.", yavaslat: false };
@@ -119,14 +123,15 @@ export function ogreticiSec(b: OgreticiBaglam): OgreticiIpucu | null {
     return b.seviyeOgretildi ? null : { id: teslim, ikon: "🍽️", baslik: "Sipariş hazır", metin: "Tabak müşteriye gidiyor.", hedef: { tur: "tabak" } };
   }
 
-  if (!b.seviyeOgretildi) {
+  const birakilacak = b.tavalar.indexOf("birak");
+  if (!b.seviyeOgretildi && birakilacak < 0) {
     const cevrilecek = b.tavalar.indexOf("cevir");
     if (cevrilecek >= 0) return { id: cevir, ikon: "↑", baslik: "Krep pişti", metin: "Arkasını pişirmek için yukarı kaydır.", hedef: tava(cevrilecek) };
     const hazir = b.tavalar.indexOf("tabaga");
     if (hazir >= 0) return { id: tabak, ikon: "↓", baslik: "Tabağa al", metin: "Aşağı kaydır.", hedef: tava(hazir) };
   }
 
-  const dokulen = b.tavalar.findIndex(dokuyor);
+  const dokulen = birakilacak >= 0 ? birakilacak : b.tavalar.findIndex(dokuyor);
   const acilis = dokulen < 0 && acilislar.find((a) => a.seviye <= b.seviye && gormedi(acilisId(a)));
   if (acilis) return tanitim(acilis);
 
@@ -137,15 +142,17 @@ export function ogreticiSec(b: OgreticiBaglam): OgreticiIpucu | null {
 
   if (!b.seviyeOgretildi && dokulen >= 0) return dokumIpucu(dok, "👆", dokulen, b.tavalar[dokulen], "Hamuru dök", "Ölçü yeşil olana dek basılı tut.");
 
-  const sagTava = b.tavalar[1];
-  if (gormedi(ikinciTava) && dokuyor(sagTava)) return dokumIpucu(ikinciTava, "🥞", 1, sagTava, "İkinci tava", "Ölçü yeşile gelince bırak.");
-
   const tercih = b.hedef?.tercih;
-  if (tercih && tercih !== "normal" && gormedi(kalinlik)) {
-    const sira = b.tavalar.findIndex(dokuyor);
+  const kalinlikIpucu = tercih && tercih !== "normal" && gormedi(kalinlik);
+  const solTavaBirakilacak = kalinlikIpucu && birakilacak === 0;
+  const sagTava = b.tavalar[1];
+  if (gormedi(ikinciTava) && dokuyor(sagTava) && (sagTava === "birak" || !solTavaBirakilacak)) {
+    return dokumIpucu(ikinciTava, "🥞", 1, sagTava, "İkinci tava", "Ölçü yeşile gelince bırak.");
+  }
+  if (kalinlikIpucu) {
     const bos = b.tavalar.indexOf("bos");
-    if (sira >= 0 || bos >= 0) {
-      const i = sira >= 0 ? sira : bos;
+    if (dokulen >= 0 || bos >= 0) {
+      const i = dokulen >= 0 ? dokulen : bos;
       return dokumIpucu(kalinlik, "📏", i, b.tavalar[i], `${tercih === "ince" ? "İnce" : "Kalın"} krep hazırla`, "İşaretli ölçüyü tuttur.");
     }
   }
