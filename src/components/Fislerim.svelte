@@ -6,6 +6,7 @@
   import HataDurumu from "$lib/components/ui/HataDurumu.svelte";
   import Yukleniyor from "$lib/components/ui/Yukleniyor.svelte";
   import { durumMetni } from "$lib/i18n";
+  import { oyunDili } from "$lib/oyun-dili.svelte";
   import { destekleniyorMu, fisCoz } from "$lib/native";
   import { kilometreTasi } from "$lib/oyun/seviye";
   import type { Fis, FisBilgisi, ListeDurumu, NativeHata } from "$lib/types";
@@ -13,7 +14,8 @@
 
   // Görülen en yeni fişin kodu: yalnızca "YENİ" damgası için (bu cihazdaki görüntüleme kolaylığı, oyun verisi değil)
   const GORULDU = "pancakeflip-fis-goruldu";
-  const dm = durumMetni.tr;
+  const dm = $derived(durumMetni[oyunDili.dil]);
+  const f = $derived(oyunDili.m.fisler);
   let durum = $state<ListeDurumu>("yukleniyor");
   let fisler = $state<Fis[]>([]);
   let yeniSayisi = $state(0);
@@ -58,13 +60,13 @@
 
   function hataMetni(h: NativeHata): string {
     switch (h.tur) {
-      case "BosKod": return "Kod boş. Bir adisyon kodu yaz (ör. KRP-010-3A9F1C2).";
-      case "GecersizKod": return `"${h.kod}" bir adisyon kodu değil. Biçim: KRP-SSS-YXXXXXX.`;
-      case "GecersizSeviye": return `Koddaki seviye (${h.seviye}) geçersiz.`;
-      case "GecersizYildiz": return `Koddaki yıldız (${h.yildiz}) geçersiz.`;
-      case "YalnizUygulamada": return "Kod çözme yalnız uygulamada çalışır.";
+      case "BosKod": return f.hata.bosKod;
+      case "GecersizKod": return f.hata.gecersizKod(h.kod);
+      case "GecersizSeviye": return f.hata.gecersizSeviye(h.seviye);
+      case "GecersizYildiz": return f.hata.gecersizYildiz(h.yildiz);
+      case "YalnizUygulamada": return f.hata.yalnizUygulamada;
       case "ArkaUc": return h.mesaj; // fis_coz bu hatayı vermez; NativeHata'nın tam karşılanması için
-      case "Bilinmeyen": return `Beklenmeyen hata: ${h.mesaj}`;
+      case "Bilinmeyen": return f.hata.bilinmeyen(h.mesaj);
     }
   }
 
@@ -84,7 +86,7 @@
   function tarihYaz(iso: string) {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "";
-    return d.toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    return d.toLocaleString(oyunDili.m.yerel, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   }
 
   const yildizSayisi = (y: number) => Math.max(0, Math.min(3, Math.round(y ?? 0)));
@@ -92,8 +94,8 @@
 
 <div class="sayfa">
   <header class="baslik">
-    <h1>🧾 Fişlerim</h1>
-    {#if durum === "dolu"}<span class="hap">{fisler.length} adisyon</span>{/if}
+    <h1>{f.baslik}</h1>
+    {#if durum === "dolu"}<span class="hap">{f.adet(fisler.length)}</span>{/if}
   </header>
 
   {#if durum === "yukleniyor"}
@@ -103,43 +105,43 @@
   {:else if durum === "bos"}
     <BosDurum
       ikon="🧾"
-      baslik="Henüz adisyon yok"
-      aciklama="Her 10 seviyede ve her kilometre taşında bir adisyon kesilir; hepsi burada birikir."
+      baslik={f.bosBaslik}
+      aciklama={f.bosAciklama}
       dugmeMetni={dm.oyna}
       href="/"
     />
   {:else}
-    <section class="kasa" aria-label="Kasa">
+    <section class="kasa" aria-label={f.kasa}>
       <span class="kasa-cekmece" aria-hidden="true">🪙</span>
       <div>
-        <small>Fişlerdeki toplam kazanç</small>
+        <small>{f.toplam}</small>
         <strong>+{toplamNet}</strong>
       </div>
     </section>
 
-    {#each fisler as f, i (f.kod + i)}
-      {@const y = yildizSayisi(f.yildiz)}
-      {@const kt = kilometreTasi(f.bolum)}
+    {#each fisler as fis, i (fis.kod + i)}
+      {@const y = yildizSayisi(fis.yildiz)}
+      {@const kt = kilometreTasi(fis.bolum)}
       <div class="golge" class:yeni={i < yeniSayisi} style:animation-delay={`${Math.min(i, 8) * 40}ms`}>
-      {#if i < yeniSayisi}<span class="damga">YENİ</span>{/if}
+      {#if i < yeniSayisi}<span class="damga">{f.yeni}</span>{/if}
       <article class="fis" class:kilometre={kt}>
         <div class="rozet" aria-hidden="true">
           <span class="kat"></span><span class="kat"></span><span class="kat"></span>
-          <b>{f.bolum}</b>
+          <b>{fis.bolum}</b>
         </div>
         <div class="govde">
           <div class="satir">
-            <strong>Level {f.bolum}</strong>
-            <span class="yildizlar" aria-label={`${y} yıldız`}>
+            <strong>{f.level(fis.bolum)}</strong>
+            <span class="yildizlar" aria-label={f.yildizEtiketi(y)}>
               {#each [1, 2, 3] as n}<span class:sonuk={y < n}>⭐</span>{/each}
             </span>
           </div>
           <div class="satir alt">
-            <span class="tarih">{tarihYaz(f.tarih)}</span>
-            <span class="net">{(f.net ?? 0) >= 0 ? "+" : ""}{f.net ?? 0} 🪙</span>
+            <span class="tarih">{tarihYaz(fis.tarih)}</span>
+            <span class="net">{(fis.net ?? 0) >= 0 ? "+" : ""}{fis.net ?? 0} 🪙</span>
           </div>
           {#if kt}<span class="serit">⭐ {kt.baslik}</span>{/if}
-          <code class="kod">{f.kod}</code>
+          <code class="kod">{fis.kod}</code>
         </div>
       </article>
       </div>
@@ -148,18 +150,18 @@
 
   {#if cozucuVar}
     <section class="cozucu" aria-labelledby="cozucu-baslik" bind:this={cozucuEl}>
-      <h2 id="cozucu-baslik">🔎 Adisyon kodu çöz</h2>
+      <h2 id="cozucu-baslik">{f.cozBaslik}</h2>
       <form onsubmit={(e) => { e.preventDefault(); kodCoz(); }}>
-        <input bind:value={kodGirdi} placeholder="KRP-010-3A9F1C2" aria-label="Adisyon kodu" autocomplete="off" spellcheck="false" />
-        <button type="submit" class="btn">Çöz</button>
+        <input bind:value={kodGirdi} placeholder="KRP-010-3A9F1C2" aria-label={f.kodEtiketi} autocomplete="off" spellcheck="false" dir="ltr" />
+        <button type="submit" class="btn">{f.coz}</button>
       </form>
       {#if cozumHatasi}
-        <HataDurumu baslik="Kod çözülemedi" mesaj={hataMetni(cozumHatasi)} />
+        <HataDurumu baslik={f.cozulemedi} mesaj={hataMetni(cozumHatasi)} />
       {:else if cozum}
         <dl class="cozum">
-          <div><dt>Seviye</dt><dd>{cozum.seviye}</dd></div>
-          <div><dt>Yıldız</dt><dd>{"⭐".repeat(cozum.yildiz) || "—"}</dd></div>
-          <div><dt>Zaman damgası</dt><dd><code>{cozum.damga}</code></dd></div>
+          <div><dt>{f.seviye}</dt><dd>{cozum.seviye}</dd></div>
+          <div><dt>{f.yildiz}</dt><dd>{"⭐".repeat(cozum.yildiz) || "—"}</dd></div>
+          <div><dt>{f.damga}</dt><dd><code>{cozum.damga}</code></dd></div>
         </dl>
       {/if}
     </section>
@@ -226,7 +228,7 @@
   .damga {
     position: absolute;
     top: -8px;
-    right: 10px;
+    inset-inline-end: 10px;
     z-index: 2;
     padding: 2px 9px;
     border-radius: 999px;

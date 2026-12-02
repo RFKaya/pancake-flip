@@ -7,9 +7,13 @@
   import { gerekenMusteri, sayiKisalt, sonrakiAcilis } from "$lib/oyun/seviye";
   import { yonetimSozlugu } from "$lib/admin-sozluk";
   import { destekleniyorMu } from "$lib/native";
+  import { dilAdi, diller } from "$lib/i18n";
+  import { oyunDili } from "$lib/oyun-dili.svelte";
+
+  const p = $derived(oyunDili.m.profil);
 
   /** Seviye kimliğin parçası: kısaltılmaz, binlik ayraçla tam yazılır (123.456) */
-  const seviyeYaz = (n: number) => n.toLocaleString("tr-TR");
+  const seviyeYaz = (n: number) => n.toLocaleString(oyunDili.m.yerel);
 
   // Yönetim paneli yalnız uygulamada (yerel arka uç); tarayıcıda bağlantı hiç çizilmez. onMount'ta okunur: SSR'de Tauri yoktur.
   let yonetimVar = $state(false);
@@ -71,10 +75,10 @@
           <span class="kule"><i></i><i></i><i></i></span>
         </div>
         <div class="kimlik-yazi">
-          <p class="ust-baslik">👨‍🍳 Şef karnesi</p>
-          <h1 id="sef-baslik">{kullanici ? `Şef ${kullanici}` : "Şef"}</h1>
+          <p class="ust-baslik">{p.sefKarnesi}</p>
+          <h1 id="sef-baslik">{kullanici ? p.sefAdi(kullanici) : p.sef}</h1>
           <div class="seviye">
-            <small>Şef seviyesi</small>
+            <small>{p.sefSeviyesi}</small>
             <strong>{seviyeYaz(v.seviye)}</strong>
           </div>
         </div>
@@ -84,7 +88,7 @@
         <div
           class="cubuk"
           role="progressbar"
-          aria-label="Sonraki seviyeye ilerleme"
+          aria-label={p.ilerlemeEtiketi}
           aria-valuemin={0}
           aria-valuemax={gereken}
           aria-valuenow={Math.floor(v.ilerleme)}
@@ -92,85 +96,96 @@
           <span style:width={`${Math.min(100, (v.ilerleme / gereken) * 100)}%`}></span>
         </div>
         <p class="durum">
-          {Math.floor(v.ilerleme)} / {sayiKisalt(gereken)} müşteri → seviye {seviyeYaz(v.seviye + 1)}
-          {#if v.enYuksekSeviye > v.seviye}<span class="soluk">· en yüksek {seviyeYaz(v.enYuksekSeviye)}</span>{/if}
+          {p.ilerleme(Math.floor(v.ilerleme), sayiKisalt(gereken), seviyeYaz(v.seviye + 1))}
+          {#if v.enYuksekSeviye > v.seviye}<span class="soluk">{p.enYuksek(seviyeYaz(v.enYuksekSeviye))}</span>{/if}
         </p>
         {#if sonraki.length}
-          <p class="siradaki">Sıradaki yenilik: {sonraki.map((a) => `${a.ikon} ${a.ad}`).join(", ")} · seviye {seviyeYaz(sonraki[0].seviye)}</p>
+          <p class="siradaki">{p.siradaki(sonraki.map((a) => `${a.ikon} ${a.ad}`).join(", "), seviyeYaz(sonraki[0].seviye))}</p>
         {/if}
       </div>
 
       {#if v.toplamMusteri === 0}
         <div class="baslangic">
-          <p>İlk müşterini doyur: PERFECT servislerin, en uzun serin ve kasan burada birikir.</p>
-          <a class="btn" href="/">🥞 Oyna</a>
+          <p>{p.baslangic}</p>
+          <a class="btn" href="/">{p.oyna}</a>
         </div>
       {:else}
         <!-- Performans: iki öne çıkan değer (PERFECT, seri) ve iki ikincil değer; eşit kutular değil, çizgili bir karne -->
         <dl class="basari">
-          <div class="vurgu mukemmel"><dt>⭐ PERFECT</dt><dd>{sayiKisalt(v.toplamMukemmel)}</dd></div>
-          <div class="vurgu seri"><dt>🔥 En iyi seri</dt><dd>{sayiKisalt(v.enIyiSeri)}</dd></div>
-          <div><dt>🧑‍🍳 Müşteri</dt><dd>{sayiKisalt(v.toplamMusteri)}</dd></div>
+          <div class="vurgu mukemmel"><dt>{p.perfect}</dt><dd>{sayiKisalt(v.toplamMukemmel)}</dd></div>
+          <div class="vurgu seri"><dt>{p.enIyiSeri}</dt><dd>{sayiKisalt(v.enIyiSeri)}</dd></div>
+          <div><dt>{p.musteri}</dt><dd>{sayiKisalt(v.toplamMusteri)}</dd></div>
           <div>
-            <dt>🧾 Adisyon</dt>
-            <dd><a href="/fislerim" aria-label={`${fisSayisi} adisyon, Fişlerim'e git`}>{sayiKisalt(fisSayisi)} ›</a></dd>
+            <dt>{p.adisyon}</dt>
+            <dd><a href="/fislerim" aria-label={p.adisyonEtiketi(fisSayisi)}>{sayiKisalt(fisSayisi)} ›</a></dd>
           </div>
         </dl>
         <div class="kasa">
-          <span class="kasa-ad">🪙 Kasa</span>
+          <span class="kasa-ad">{p.kasa}</span>
           <strong>{sayiKisalt(v.toplamCoin)}</strong>
         </div>
       {/if}
     </section>
   {/if}
 
-  <h2 class="bilgi-baslik">Hesap</h2>
+  <h2 class="bilgi-baslik">{p.hesap}</h2>
   {#if kullanici}
     <div class="kart hesap">
-      <span class="avatar" aria-hidden="true">{kullanici[0].toLocaleUpperCase("tr")}</span>
+      <span class="avatar" aria-hidden="true">{kullanici[0].toLocaleUpperCase(oyunDili.dil)}</span>
       <div class="hesap-yazi">
         <strong>{kullanici}</strong>
-        <small>Giriş yapıldı · bu cihazda</small>
+        <small>{p.girisYapildi}</small>
       </div>
-      <button class="kucuk-dugme" onclick={cikisYap}>Çıkış yap</button>
+      <button class="kucuk-dugme" onclick={cikisYap}>{p.cikis}</button>
     </div>
   {:else}
     <form class="kart form" onsubmit={girisYap}>
-      <p class="form-not">Adını yaz, karnende "Şef {ad.trim() || "…"}" yazsın.</p>
+      <p class="form-not">{p.formNotu(ad.trim() || "…")}</p>
       <div class="alanlar">
         <label>
-          <span>Ad Soyad</span>
-          <input bind:value={ad} placeholder="Ayşe Yılmaz" autocomplete="name" />
+          <span>{p.adSoyad}</span>
+          <input bind:value={ad} placeholder={p.adOrnek} autocomplete="name" />
         </label>
         <label>
-          <span>E-posta</span>
-          <input type="email" bind:value={eposta} placeholder="ayse@ornek.com" autocomplete="email" />
+          <span>{p.eposta}</span>
+          <input type="email" bind:value={eposta} placeholder={p.epostaOrnek} autocomplete="email" />
         </label>
       </div>
-      <button class="btn" disabled={!gecerli}>Giriş yap</button>
+      <button class="btn" disabled={!gecerli}>{p.giris}</button>
     </form>
   {/if}
 
-  <h2 class="bilgi-baslik">Ses</h2>
+  <h2 class="bilgi-baslik">{p.dil}</h2>
+  <!-- Aynı adlı yerel radyo girdileri: tarayıcı tek Tab durağı ve ok tuşu ile seçimi kendisi yönetir -->
+  <div class="kart dil-sec" role="radiogroup" aria-label={p.dil}>
+    {#each diller as d (d)}
+      <label class:secili={oyunDili.dil === d}>
+        <input type="radio" name="oyun-dili" value={d} checked={oyunDili.dil === d} onchange={() => oyunDili.sec(d)} />
+        <span lang={d} dir={d === "ar" || d === "fa" ? "rtl" : "ltr"}>{dilAdi[d]}</span>
+      </label>
+    {/each}
+  </div>
+
+  <h2 class="bilgi-baslik">{p.ses}</h2>
   <div class="kart ses-ayar">
     <label class="ses-satir">
-      <span>Ses efektleri</span>
+      <span>{p.sesEfekt}</span>
       <input type="checkbox" bind:checked={sesAcik} onchange={() => sesDegisti(true)} />
     </label>
     <label class="ses-satir">
-      <span>Efekt seviyesi</span>
+      <span>{p.efektSeviye}</span>
       <input type="range" min="0" max="1" step="0.05" bind:value={sfx} disabled={!sesAcik} onchange={() => sesDegisti(true)} />
     </label>
-    <small>Müzik ayarı, müzik eklendiğinde buraya gelecek.</small>
+    <small>{p.muzikNotu}</small>
   </div>
 
-  <h2 class="bilgi-baslik">Bilgi</h2>
+  <h2 class="bilgi-baslik">{p.bilgi}</h2>
   <nav class="kart bilgi-linkler">
-    <a href="/rehber">🥞 Malzeme rehberi</a>
-    <a href="/hakkinda">📖 Hakkında</a>
-    <a href="/iletisim">✉️ İletişim</a>
-    <a href="/kosullar">📜 Kullanım Koşulları</a>
-    <a href="/gizlilik">🔒 Gizlilik Politikası</a>
+    <a href="/rehber">{p.rehber}</a>
+    <a href="/hakkinda">{p.hakkinda}</a>
+    <a href="/iletisim">{p.iletisim}</a>
+    <a href="/kosullar">{p.kosullar}</a>
+    <a href="/gizlilik">{p.gizlilik}</a>
     {#if yonetimVar}<a href="/admin">🛠️ {yonetimSozlugu().baslik}</a>{/if}
   </nav>
 </div>
@@ -359,12 +374,12 @@
   }
 
   .basari > div:nth-child(odd) {
-    padding-right: 12px;
-    border-right: 1px solid var(--kenar);
+    padding-inline-end: 12px;
+    border-inline-end: 1px solid var(--kenar);
   }
 
   .basari > div:nth-child(even) {
-    padding-left: 12px;
+    padding-inline-start: 12px;
   }
 
   .basari > div:nth-child(-n + 2) {
@@ -552,6 +567,41 @@
 
   /* ---- Ses ve bilgi ---- */
   .ses-ayar { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
+  .dil-sec { display: flex; flex-wrap: wrap; gap: var(--bosluk-2); }
+  .dil-sec label {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--bosluk-2) var(--bosluk-4);
+    border: 2px solid var(--kenar);
+    border-radius: var(--radius-kucuk);
+    background: var(--kart);
+    color: var(--yazi);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .dil-sec label.secili {
+    border-color: var(--renk-ana);
+    background: var(--renk-ana);
+    color: var(--renk-ana-yazi);
+  }
+  /* Girdi görünmez ama tüm düğmeyi kaplar: dokunma, tıklama ve odak yerel radyo girdisine gider */
+  .dil-sec input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .dil-sec label:focus-within {
+    outline: 3px solid var(--vurgu);
+    outline-offset: 2px;
+  }
   .ses-satir { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .ses-satir input[type="range"] { flex: 1; max-width: 160px; }
   .ses-ayar small { color: var(--yazi-soluk); }

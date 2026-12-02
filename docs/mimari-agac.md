@@ -29,6 +29,7 @@ Pancake Flip!
 ├── /profil (Profil ve Ayarlar)
 │   ├── Şef karnesi: seviye ve ilerleme, en yüksek seviye, servis edilen müşteri, en iyi seri, PERFECT sayısı, fiş sayısı, kasa
 │   ├── Hesap (ad, yalnızca cihazda) ve ses ayarları
+│   ├── Dil (Türkçe, English, العربية, فارسی): oyun ekranlarının dili; cihazda saklanır, Arapça ve Farsça sağdan sola çizilir (F5, 1/3: menüler, Profil, Fişlerim, İzinler)
 │   └── Malzeme rehberi ve bilgi sayfalarına linkler
 │
 ├── /admin (Yönetim paneli; oyuncu menüsü yok, yalnız Türkçe; uygulamada Profil → Yönetim Paneli)

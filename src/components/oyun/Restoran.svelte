@@ -544,7 +544,7 @@
 </script>
 
 <div class="sahne-cerceve">
-<div class="sahne" class:agir-cekim={agirCekim} style:--ogretici-yakinlik={sahneAyar.ogretici.yakinlik} bind:this={sahneEl}>
+<div class="sahne" dir="ltr" class:agir-cekim={agirCekim} style:--ogretici-yakinlik={sahneAyar.ogretici.yakinlik} bind:this={sahneEl}>
   <header class="ust">
     <button class="geri" class:gizli={!oyunda} onclick={() => { oyunda = false; cal("tikla"); }} aria-label="Lobiye dön" tabindex={oyunda ? 0 : -1}>←</button>
     <span class="seviye" bind:this={seviyeEl} title={`Seviye ${oturum.seviye}`}>LEVEL {sayiKisalt(oturum.seviye)}</span>

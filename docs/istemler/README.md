@@ -41,3 +41,4 @@ Bu klasörde her görev için bir kayıt tutulur. Kayıt, işin yapay zeka arac�
 | 28 | Vize ekran görüntüsü otomasyonu ve teslim ZIP'leri | [28-ekran-goruntusu-teslim.md](28-ekran-goruntusu-teslim.md) |
 | 30 | Oyun içi öğretici | [30-oyun-ici-ogretici.md](30-oyun-ici-ogretici.md) |
 | 31 | lat.md güncellemesi: panel 4/4, yayın ve platform ayarları | [31-lat-md-kayitlar-yayin.md](31-lat-md-kayitlar-yayin.md) |
+| 32 | Oyun içi 4 dil (F5) 1/3: altyapı ve menüler | [32-oyun-i18n-menuler.md](32-oyun-i18n-menuler.md) |
