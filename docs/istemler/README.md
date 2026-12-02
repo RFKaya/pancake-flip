@@ -40,3 +40,4 @@ Bu klasörde her görev için bir kayıt tutulur. Kayıt, işin yapay zeka arac�
 | 27 | README oynanış videosu | [27-readme-oynanis-videosu.md](27-readme-oynanis-videosu.md) |
 | 28 | Vize ekran görüntüsü otomasyonu ve teslim ZIP'leri | [28-ekran-goruntusu-teslim.md](28-ekran-goruntusu-teslim.md) |
 | 32 | Oyun içi 4 dil (F5) 1/3: altyapı ve menüler | [32-oyun-i18n-menuler.md](32-oyun-i18n-menuler.md) |
+| 33 | Oyun içi 4 dil (F5) 2/3: veri adları | [33-oyun-i18n-veri-adlari.md](33-oyun-i18n-veri-adlari.md) |

@@ -42,7 +42,7 @@ Düğmeler `izinVar(oturum, "Eylem:Kaynak")` ile gizlenir ya da gösterilir; as�
 
 Bilgi sayfaları ve rehber dört dilde (tr varsayılan, en, ar, fa); Arapça ve Farsça sağdan sola `dir="rtl"` ile çizilir ([[src/lib/i18n.ts#dilBul]]).
 
-Menü, Profil, Fişlerim ve İzinler ekranları da dört dilde okunur; dil adresten değil Profil → Dil ayarından gelir ve cihazda saklanır. Oyun sahnesi ve veri adları henüz Türkçedir.
+Menü, Profil, Fişlerim ve İzinler ekranları da dört dilde okunur; dil adresten değil Profil → Dil ayarından gelir ve cihazda saklanır. Veri adları (malzeme, müşteri tipi, mekanik, kilometre taşı) kimliğe göre çevrilir; oyun sahnesi henüz Türkçedir ([[src/lib/oyun-adlari.ts#acilisAdi]]).
 
 Oyun ekranlarında `<html lang dir>` ilk boyamadan önce seçili dile göre yazılır; bilgi sayfaları adresteki dili korur. Sahne her dilde soldan sağa kalır, yalnız yazılar sağdan sola çizilir ([[src/lib/oyun-dili.svelte.ts#oyunDili]], [[src/lib/oyun-sozluk.ts#oyunSozlugu]]).
 

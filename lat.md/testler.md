@@ -5,7 +5,7 @@ lat:
 
 # Test Şartnameleri
 
-`bun test` ile çalışan 135 test kuralları arayüzden bağımsız doğrular. Her şartname bir test dosyasına `@lat:` işaretiyle bağlanır; `lat check` kopuk bağı hata sayar.
+`bun test` ile çalışan 139 test kuralları arayüzden bağımsız doğrular. Her şartname bir test dosyasına `@lat:` işaretiyle bağlanır; `lat check` kopuk bağı hata sayar.
 
 ## Sipariş üretici
 
@@ -54,6 +54,10 @@ Oturum yoksa hiç izin yoktur, `admin` her şeyi yapar; arama büyük küçük h
 ## Ayar ekranı hesapları
 
 Eğri satırları oyunun kurallarıyla aynıdır, örnek siparişler tohumla yinelenir, geçersiz denge ayarı yakalanır ve sonraki sürüm numarası kapsama göre hesaplanır.
+
+## Veri adı çevirileri
+
+Bugünkü her malzeme, müşteri tipi, mekanik ve kilometre taşı dört dilde çevrilidir; Türkçe adlar JSON ile aynıdır, bilinmeyen kimlik Türkçe metne düşer.
 
 ## Oyun sözlüğü
 
