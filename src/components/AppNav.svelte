@@ -28,7 +28,7 @@
   });
 </script>
 
-<nav class="alt-menu" aria-label={m.etiket} dir={oyunDili.yon}>
+<nav class="alt-menu" aria-label={m.etiket} lang={oyunDili.dil} dir={oyunDili.yon}>
   {#each menu as m}
     {@const aktif = yol === m.href || (m.href !== "/" && yol.startsWith(m.href))}
     <a href={m.href} class:aktif aria-current={aktif ? "page" : undefined}>

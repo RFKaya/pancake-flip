@@ -157,9 +157,13 @@
   {/if}
 
   <h2 class="bilgi-baslik">{p.dil}</h2>
+  <!-- Aynı adlı yerel radyo girdileri: tarayıcı tek Tab durağı ve ok tuşu ile seçimi kendisi yönetir -->
   <div class="kart dil-sec" role="radiogroup" aria-label={p.dil}>
     {#each diller as d (d)}
-      <button type="button" role="radio" aria-checked={oyunDili.dil === d} class:secili={oyunDili.dil === d} lang={d} dir={d === "ar" || d === "fa" ? "rtl" : "ltr"} onclick={() => oyunDili.sec(d)}>{dilAdi[d]}</button>
+      <label class:secili={oyunDili.dil === d}>
+        <input type="radio" name="oyun-dili" value={d} checked={oyunDili.dil === d} onchange={() => oyunDili.sec(d)} />
+        <span lang={d} dir={d === "ar" || d === "fa" ? "rtl" : "ltr"}>{dilAdi[d]}</span>
+      </label>
     {/each}
   </div>
 
@@ -565,22 +569,39 @@
   /* ---- Ses ve bilgi ---- */
   .ses-ayar { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
   .dil-sec { display: flex; flex-wrap: wrap; gap: var(--bosluk-2); }
-  .dil-sec button {
+  .dil-sec label {
+    position: relative;
+    display: flex;
     flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
     min-height: 44px;
     padding: var(--bosluk-2) var(--bosluk-4);
     border: 2px solid var(--kenar);
     border-radius: var(--radius-kucuk);
     background: var(--kart);
     color: var(--yazi);
-    font: inherit;
     font-weight: 700;
     cursor: pointer;
   }
-  .dil-sec button.secili {
+  .dil-sec label.secili {
     border-color: var(--renk-ana);
     background: var(--renk-ana);
     color: var(--renk-ana-yazi);
+  }
+  /* Girdi görünmez ama tüm düğmeyi kaplar: dokunma, tıklama ve odak yerel radyo girdisine gider */
+  .dil-sec input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .dil-sec label:has(input:focus-visible) {
+    outline: 3px solid var(--vurgu);
+    outline-offset: 2px;
   }
   .ses-satir { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .ses-satir input[type="range"] { flex: 1; max-width: 160px; }
