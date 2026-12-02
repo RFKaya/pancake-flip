@@ -16,9 +16,7 @@ Claude Code (masaüstü uygulaması), model Claude Sonnet 5.5.
 
 ## İstem
 
-```text
-yap
-```
+Kullanıcı isteği (özet): lat.md grafiğini yönetim paneli ve izinlerle güncelle; sunulan plan onaylandı.
 
 Öncesinde aracın sunduğu plan: yeni dal, `arayuz`/`platform`/`testler` güncellemesi, bu günlük, `lat check` ve build.
 
