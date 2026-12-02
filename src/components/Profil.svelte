@@ -8,6 +8,7 @@
   import { yonetimSozlugu } from "$lib/admin-sozluk";
   import { destekleniyorMu } from "$lib/native";
   import { dilAdi, diller } from "$lib/i18n";
+  import { acilisAdi } from "$lib/oyun-adlari";
   import { oyunDili } from "$lib/oyun-dili.svelte";
 
   const p = $derived(oyunDili.m.profil);
@@ -100,7 +101,7 @@
           {#if v.enYuksekSeviye > v.seviye}<span class="soluk">{p.enYuksek(seviyeYaz(v.enYuksekSeviye))}</span>{/if}
         </p>
         {#if sonraki.length}
-          <p class="siradaki">{p.siradaki(sonraki.map((a) => `${a.ikon} ${a.ad}`).join(", "), seviyeYaz(sonraki[0].seviye))}</p>
+          <p class="siradaki">{p.siradaki(sonraki.map((a) => `${a.ikon} ${acilisAdi(a, oyunDili.dil)}`).join(", "), seviyeYaz(sonraki[0].seviye))}</p>
         {/if}
       </div>
 

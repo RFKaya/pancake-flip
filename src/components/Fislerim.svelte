@@ -6,6 +6,7 @@
   import HataDurumu from "$lib/components/ui/HataDurumu.svelte";
   import Yukleniyor from "$lib/components/ui/Yukleniyor.svelte";
   import { durumMetni } from "$lib/i18n";
+  import { kilometreMetni } from "$lib/oyun-adlari";
   import { oyunDili } from "$lib/oyun-dili.svelte";
   import { destekleniyorMu, fisCoz } from "$lib/native";
   import { kilometreTasi } from "$lib/oyun/seviye";
@@ -140,7 +141,7 @@
             <span class="tarih">{tarihYaz(fis.tarih)}</span>
             <span class="net">{(fis.net ?? 0) >= 0 ? "+" : ""}{fis.net ?? 0} 🪙</span>
           </div>
-          {#if kt}<span class="serit">⭐ {kt.baslik}</span>{/if}
+          {#if kt}<span class="serit">⭐ {kilometreMetni(kt, oyunDili.dil).baslik}</span>{/if}
           <code class="kod">{fis.kod}</code>
         </div>
       </article>

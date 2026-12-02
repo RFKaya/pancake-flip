@@ -42,3 +42,4 @@ Bu klasörde her görev için bir kayıt tutulur. Kayıt, işin yapay zeka arac�
 | 30 | Oyun içi öğretici | [30-oyun-ici-ogretici.md](30-oyun-ici-ogretici.md) |
 | 31 | lat.md güncellemesi: panel 4/4, yayın ve platform ayarları | [31-lat-md-kayitlar-yayin.md](31-lat-md-kayitlar-yayin.md) |
 | 32 | Oyun içi 4 dil (F5) 1/3: altyapı ve menüler | [32-oyun-i18n-menuler.md](32-oyun-i18n-menuler.md) |
+| 33 | Oyun içi 4 dil (F5) 2/3: veri adları | [33-oyun-i18n-veri-adlari.md](33-oyun-i18n-veri-adlari.md) |
