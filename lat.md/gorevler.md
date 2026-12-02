@@ -14,19 +14,21 @@ Hafta 3 teslimi (Faz 0) kapandı ve `v0.1.0-batch-01` etiketi atıldı; Hafta 4 
 | Oyun çekirdeği, sonsuz seviye, fişler, rehber, profil | uygulandı |
 | Derleme uyarıları, lat.md | tamam (PR #72, #73) |
 | AGENTS.md Çince/Japonca karakter yasağı | tamam (PR #75) |
-| Yönetim paneli 1/4, 2/4, 3/4 | tamam (PR #76, #77, #78) |
+| Yönetim paneli 1/4, 2/4, 3/4, 4/4 | tamam (PR #76, #77, #78, #84) |
 | Yetkiler: bildirim izni ve `/izinler` | tamam (eğitmen PR #79, belge uyumu PR #80) |
+| README ekran görüntüleri ve oynanış videosu | tamam (PR #83, #85) |
+| Vize ekran görüntüsü otomasyonu | tamam (PR #86) |
+| Otomatik yayın (Release) ve platform ayarları | tamam (eğitmen PR #87, #88); `v0.0.1-deneme` ve `v0.0.2-deneme` etiketleri atıldı |
+| Oyun içi öğretici | tamam (PR #89, [[docs/istemler/30-oyun-ici-ogretici.md]]) |
 
 ## Açık işler
 
 Bugün açık olan işler, bekleyen kararlar ve planlanan özellikler aşağıdadır.
 
-- Yönetim paneli 4/4 PR #84'te tamamlandı ve diğer üye onayladı; henüz ana dala birleşmedi. Vize teslim dalı bu kaynakları da içerir.
 - Panelde yayınlanan ayarlar oyuna yansımaz: oyun JSON'dan okur, panel veritabanına yazar ([[mimari#Yerel arka uç]]).
 - Gerçek Tauri uygulamasında panel ve `/izinler` elle denenmedi; PR'lar yalnız tarayıcıda ve sahte `invoke` ile doğrulandı.
-- Teslim: güncel `master` üzerinden ZIP indirilip Blackboard'a yüklenmeli.
-- README oynanış videosu tamamlandı: öğrencinin ekran kaydı ve doğrulama [[docs/istemler/27-readme-oynanis-videosu.md]] içinde.
-- Vize ekran görüntüsü otomasyonu ve ZIP teslimi: [[docs/teslim.md]]; doğrulama [[docs/istemler/28-ekran-goruntusu-teslim.md]] içinde. Teslim dalı açık PR kaynaklarını da içerir; ana dala birleşmiş sayılmaz.
+- Teslim: `screenshots.zip` ve `proje.zip` hazırlanıp Blackboard'a öğrenci tarafından yüklenir ([[docs/teslim.md]]); yükleme repodan doğrulanamaz.
+- Eğitmenin yayın görevi: Telegram botu kurulumu ve Proje Teslimleri konusuna sürüm bağlantısı öğrenci işidir ([[docs/yayin-ve-telegram.md]]); repodan doğrulanamaz.
 - Planlanan: F1 ikinci tabak, F2 ileri müşteriler, F4 dekor, F5 oyun içi dört dil + RTL, F6 başarımlar, F7 Android derlemesi, F8 sonsuz servis.
 
 ## Çalışma akışı

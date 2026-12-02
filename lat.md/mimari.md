@@ -30,6 +30,16 @@ Roller ve izinler `Eylem:Kaynak` adlarıyla tutulur, `admin` rolü her denetimi 
 
 Panelden yayınlanan ayarlar `game_configs` tablosuna yazılır, ama oyun şimdilik JSON'daki değerlerle çalışır; panel bu yüzden oyunu henüz değiştirmez ([[veri#Yönetim verisi]]).
 
+## Yayın ve derleme
+
+Etiket (`v*`) gönderilince GitHub Actions Windows, macOS, Linux, Android APK ve iOS IPA derler, Release'e koyar. Pull request'te yalnız derleme denenir.
+
+Masaüstü paketleri ve iOS IPA imzasızdır; Android APK, Android'in debug anahtarıyla imzalanır (Play Store'a yüklenemez, doğrudan kurulur).
+
+Telegram bildirimi isteğe bağlıdır ve repo secret'ı yoksa atlanır. Kurulum `docs/yayin-ve-telegram.md` içindedir ([[.github/workflows/release.yml]], [[docs/yayin-ve-telegram.md]]).
+
+Vize teslimi için `bun run screenshots` her rotanın üç boyutta ekran görüntüsünü alır ([[scripts/ekran-goruntuleri.mjs]], [[docs/teslim.md]]).
+
 ## Tek oyun döngüsü
 
 Oyun tek `requestAnimationFrame` döngüsünde ilerler; `dt` en fazla 0,1 sn'dir ve bütün zamanlayıcılar bu `dt` ile yürür. `setTimeout` oyun mantığı için kullanılmaz, böylece duraklatma ve sekme değişimi tek yerden yönetilir ([[src/components/oyun/Restoran.svelte]]).
